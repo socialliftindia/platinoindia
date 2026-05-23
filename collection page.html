@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Platino India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- Reset & Luxury Theme Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #b38728 0%, #fbf5b7 50%, #daa520 100%);
+            --silk-black-bg: radial-gradient(circle at center, #1c1c1c 0%, #0a0a0a 100%);
+            --card-bg: #111111;
+            --text-light: #f5f5f7;
+            --text-muted: #a6a6a6;
+        }
+
+        body {
+            background: var(--silk-black-bg);
+            background-color: #0a0a0a;
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            padding-bottom: 100px;
+            min-height: 100vh;
+        }
+
+        /* --- Header / Navigation Bar --- */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.4rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 500;
+        }
+
+        /* --- Luxury Hero Banner Section --- */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            min-height: 400px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(10, 10, 10, 1)), 
+                              url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .hero-title span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* --- Category Filter Navigation --- */
+        .filter-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 50px auto 40px;
+            padding: 0 20px;
+            max-width: 1200px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: var(--text-light);
+            padding: 12px 26px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-radius: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold-gradient);
+            color: #0a0a0a;
+            font-weight: 600;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+        }
+
+        /* --- Jewelry Layout Grid --- */
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        /* --- Product Card Container & Interactive Animation --- */
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.12);
+        }
+
+        .product-image-wrap {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            background-color: #0f0f0f;
+            overflow: hidden;
+        }
+
+        .product-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-image-wrap .img-model {
+            opacity: 0;
+        }
+
+        .product-card:hover .img-jewelry {
+            opacity: 0;
+            transform: scale(1.04);
+        }
+
+        .product-card:hover .img-model {
+            opacity: 1;
+            transform: scale(1.04);
+        }
+
+        .view-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-primary);
+            font-size: 0.65rem;
+            padding: 5px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* --- Metadata Description Area --- */
+        .product-meta {
+            padding: 25px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+            background: linear-gradient(180deg, #111111 0%, #070707 100%);
+        }
+
+        .product-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            letter-spacing: 1.5px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            color: var(--gold-primary);
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            width: 90%;
+            padding: 12px 0;
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--text-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: var(--gold-gradient);
+            color: #0a0a0a;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive Structure --- */
+        @media (max-width: 768px) {
+            .brand-logo { font-size: 1.8rem; padding: 10px 0; }
+            .hero-banner { height: 45vh; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 0.8rem; letter-spacing: 4px; }
+            .filter-nav { gap: 10px; margin: 30px auto; }
+            .filter-btn { padding: 10px 18px; font-size: 0.75rem; }
+            .products-container { padding: 0 15px; gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header>
+        <h1 class="brand-logo">Platino India</h1>
+    </header>
+
+    <!-- Luxury Hero Banner Section -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h2 class="hero-title">The <span>Curated</span> Vault</h2>
+            <p class="hero-subtitle">Discover Elegance Redefined</p>
+        </div>
+    </section>
+
+    <!-- Navigation / Category Filters -->
+    <nav class="filter-nav">
+        <button class="filter-btn active" onclick="filterCategory('all')">View All</button>
+        <button class="filter-btn" onclick="filterCategory('necklaces')">AD Necklaces</button>
+        <button class="filter-btn" onclick="filterCategory('bangles')">Luxury Bangles</button>
+        <button class="filter-btn" onclick="filterCategory('earrings')">Minimal Earrings</button>
+        <button class="filter-btn" onclick="filterCategory('jhumkas')">Designer Jhumkas</button>
+        <button class="filter-btn" onclick="filterCategory('rings')">Luxury Rings</button>
+    </nav>
+
+    <!-- Grid Container with Live Imagery Elements -->
+    <main class="products-container" id="productGrid">
+        
+        <!-- ==================== CATEGORY: AMERICAN DIAMOND NECKLACES (10) ==================== -->
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap">
+                <span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Imperial AD Choker</h3>
+                <p class="product-price">Rs. 24,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap">
+                <span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Aura Marquise Festoon</h3>
+                <p class="product-price">Rs. 31,200</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Eternity Cascade Haar</h3>
+                <p class="product-price">Rs. 42,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Solitaire Droplet Collar</h3>
+                <p class="product-price">Rs. 19,800</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Crescent Blossom Layer</h3>
+                <p class="product-price">Rs. 28,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Starlight Princess Set</h3>
+                <p class="product-price">Rs. 51,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Riviera Regal Matrix</h3>
+                <p class="product-price">Rs. 21,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Majestic Pear Halo</h3>
+                <p class="product-price">Rs. 38,900</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1581404917879-53e192595fc4?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Flawless Empress Strand</h3>
+                <p class="product-price">Rs. 64,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="necklaces">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1566258265574-c09a82f3ef84?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Divine Stellar Festoon</h3>
+                <p class="product-price">Rs. 41,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+
+        <!-- ==================== CATEGORY: LUXURY BANGLES (10) ==================== -->
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Royal Antique Kada</h3>
+                <p class="product-price">Rs. 18,200</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Gilded Mesh Cuff</h3>
+                <p class="product-price">Rs. 15,400</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Zircon Flex Bracelet</h3>
+                <p class="product-price">Rs. 12,900</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Imperial Open Kada</h3>
+                <p class="product-price">Rs. 22,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Diamond Cut Pair</h3>
+                <p class="product-price">Rs. 26,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Opulent Filigree Bangle</h3>
+                <p class="product-price">Rs. 19,100</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Victoria Chevron Stack</h3>
+                <p class="product-price">Rs. 14,800</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1581404917879-53e192595fc4?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Crystal Infinia Band</h3>
+                <p class="product-price">Rs. 17,300</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1566258265574-c09a82f3ef84?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Heritage Chased Kada</h3>
+                <p class="product-price">Rs. 31,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="bangles">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Sovereign Heavy Bracelet</h3>
+                <p class="product-price">Rs. 35,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+
+        <!-- ==================== CATEGORY: MINIMAL EARRINGS (10) ==================== -->
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Petite Diamond Studs</h3>
+                <p class="product-price">Rs. 4,200</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Sleek Geo Threaders</h3>
+                <p class="product-price">Rs. 5,800</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Luminary Star Drops</h3>
+                <p class="product-price">Rs. 6,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Liquid Gold Arc Studs</h3>
+                <p class="product-price">Rs. 4,900</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Dainty Pearl Orbit</h3>
+                <p class="product-price">Rs. 7,200</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1581404917879-53e192595fc4?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Ethereal Leaf Climbers</h3>
+                <p class="product-price">Rs. 8,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1566258265574-c09a82f3ef84?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Micro-Pave Huggies</h3>
+                <p class="product-price">Rs. 5,100</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Modern Metallic Drops</h3>
+                <p class="product-price">Rs. 9,400</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Infinity Line Studs</h3>
+                <p class="product-price">Rs. 4,600</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="earrings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Silhouette Crystal Drops</h3>
+                <p class="product-price">Rs. 6,800</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+
+        <!-- ==================== CATEGORY: DESIGNER JHUMKAS (10) ==================== -->
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Mayura Heritage Jhumka</h3>
+                <p class="product-price">Rs. 16,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Nizami Pearl Umbrellas</h3>
+                <p class="product-price">Rs. 21,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Deccani Filigree Chand</h3>
+                <p class="product-price">Rs. 14,300</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Floral Lattice Bell</h3>
+                <p class="product-price">Rs. 18,700</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Kundan Enamelled Dome</h3>
+                <p class="product-price">Rs. 24,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1581404917879-53e192595fc4?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Temple Golden Tier</h3>
+                <p class="product-price">Rs. 29,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1566258265574-c09a82f3ef84?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Fluted Traditional Dome</h3>
+                <p class="product-price">Rs. 22,100</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Symphony Ruby Accent</h3>
+                <p class="product-price">Rs. 17,900</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Chandbali Hybrid Drop</h3>
+                <p class="product-price">Rs. 26,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="jhumkas">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Imperial Emerald Bell</h3>
+                <p class="product-price">Rs. 33,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+
+        <!-- ==================== CATEGORY: LUXURY RINGS (10) ==================== -->
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Cushion Crown Solitaire</h3>
+                <p class="product-price">Rs. 9,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Majestic Tiara Band</h3>
+                <p class="product-price">Rs. 11,200</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Emerald Cut Halo</h3>
+                <p class="product-price">Rs. 14,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Intertwined Infinity Loop</h3>
+                <p class="product-price">Rs. 8,700</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Sapphire Hue Cocktail</h3>
+                <p class="product-price">Rs. 22,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1581404917879-53e192595fc4?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Traditional Floral Signet</h3>
+                <p class="product-price">Rs. 13,100</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1566258265574-c09a82f3ef84?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Art Deco Statement Band</h3>
+                <p class="product-price">Rs. 16,800</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Delicate Chevron Ring</h3>
+                <p class="product-price">Rs. 7,400</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Empress Marquise Band</h3>
+                <p class="product-price">Rs. 19,000</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="rings">
+            <div class="product-image-wrap"><span class="view-badge">On Model View</span>
+                <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80" class="img-jewelry">
+                <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=600&q=80" class="img-model">
+            </div>
+            <div class="product-meta">
+                <h3 class="product-title">Twin Linked Eternity Band</h3>
+                <p class="product-price">Rs. 15,500</p><button class="action-btn">View Details</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- --- Live Engine JavaScript Filter Module --- -->
+    <script>
+        function filterCategory(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if(event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

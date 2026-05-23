@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platino India | Luxury Artisanal Jewelry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- Reset & Luxury Theme Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #b38728 0%, #fbf5b7 50%, #daa520 100%);
+            --silk-black-bg: linear-gradient(180deg, #050505 0%, #121212 40%, #080808 70%, #020202 100%);
+            --panel-bg: #0d0d0d;
+            --text-light: #f5f5f7;
+            --text-muted: #a6a6a6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--silk-black-bg);
+            background-color: #050505;
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Typography Hierarchy --- */
+        h1, h2, h3, h4, .brand-logo {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* --- Luxury Navigation Header --- */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 35px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.85), rgba(5,5,5,0));
+        }
+
+        .brand-logo {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 7px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            opacity: 0.85;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Cinzel', serif;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            font-weight: 400;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* --- Cinematic Hero Section --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.15), rgba(5,5,5,0.95)), 
+                        url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center 25%;
+            padding: 0 20px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0) 20%, rgba(5,5,5,0.6) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInHero 1.5s ease-out;
+        }
+
+        .hero-tagline {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 8px;
+            color: var(--gold-primary);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .hero-title {
+            font-size: 4.2rem;
+            font-weight: 400;
+            line-height: 1.25;
+            margin-bottom: 40px;
+            color: var(--text-light);
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        .hero-title span {
+            font-weight: 600;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 42px;
+            border: 1px solid var(--gold-primary);
+            background: transparent;
+            color: var(--text-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(4px);
+        }
+
+        .cta-btn:hover {
+            background: var(--gold-gradient);
+            color: #0a0a0a;
+            font-weight: 600;
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- About Section Preview Module --- */
+        .about-section {
+            padding: 140px 10% 100px;
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            width: 100%;
+            height: 620px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 15px;
+            background: rgba(255,255,255,0.01);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 150px;
+            height: 150px;
+            border-top: 2px solid var(--gold-primary);
+            border-left: 2px solid var(--gold-primary);
+            pointer-events: none;
+        }
+
+        .section-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--gold-primary);
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.3;
+            background: linear-gradient(180deg, #ffffff 0%, #dddddd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-p {
+            font-size: 0.95rem;
+            line-height: 1.95;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 300;
+            text-align: justify;
+        }
+
+        /* --- Premium Collection Section --- */
+        .collections-section {
+            padding: 120px 5% 140px;
+            text-align: center;
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            max-width: 1400px;
+            margin: 60px auto 0;
+        }
+
+        .collection-card {
+            position: relative;
+            height: 520px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            text-decoration: none;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(5,5,5,0) 30%, rgba(2,2,2,0.95) 100%);
+            z-index: 2;
+            transition: opacity 0.4s ease;
+        }
+
+        .collection-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+
+        .collection-info {
+            position: relative;
+            z-index: 3;
+            text-align: left;
+            width: 100%;
+        }
+
+        .collection-name {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .collection-action {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .collection-card:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .collection-card:hover .collection-img {
+            transform: scale(1.05);
+        }
+
+        /* --- Eye-Catching Luxury Footer --- */
+        footer {
+            background: var(--panel-bg);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 90px 8% 40px;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-brand .brand-logo {
+            display: inline-block;
+            margin-bottom: 22px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            max-width: 420px;
+            font-weight: 300;
+            margin-bottom: 35px;
+        }
+
+        .social-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(0,0,0,0.3);
+        }
+
+        .social-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-light);
+            transition: fill 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--gold-gradient);
+            border-color: transparent;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .social-icon:hover svg {
+            fill: #0a0a0a;
+        }
+
+        .footer-column h4 {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 1px;
+            background: var(--gold-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+            display: inline-block;
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-primary);
+            padding-left: 6px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(166, 166, 166, 0.4);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInHero {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive Viewports --- */
+        @media (max-width: 1024px) {
+            .about-section { grid-template-columns: 1fr; gap: 50px; padding-top: 100px; }
+            .about-image { height: 480px; }
+            .collections-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 25px 20px; }
+            .nav-links { display: none; }
+            .hero-title { font-size: 2.6rem; }
+            .section-title { font-size: 2.2rem; }
+            .collections-grid { grid-template-columns: 1fr; }
+            .footer-main { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand-logo">Platino India</a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="collection page.html">The Vault</a></li>
+        </ul>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-tagline">Exquisite Fine High Jewelry</p>
+            <h1 class="hero-title">Timeless Craftsmanship,<br><span>Eternal Brilliance</span></h1>
+            <a href="collection page.html" class="cta-btn">Enter The Vault</a>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80" alt="Platino India Fine Luxury Creation">
+        </div>
+        <div class="about-content">
+            <p class="section-label">Heritage & Prestige</p>
+            <h2 class="section-title">About Platino India</h2>
+            <p class="about-p">
+                Born out of a profound passion for classical elegance and modern sophistication, Platino India curates breathtaking collections designed for the discerning connoisseur. Every masterpiece tells an archival story of uncompromising excellence, meticulously forged using premier components.
+            </p>
+            <p class="about-p">
+                From structural American Diamond chokers radiating breathtaking fiery dispersion to minimalist arrays engineered for fluid grace, our design philosophy merges architectural precision with pure emotional resonance. We don't merely manufacture accessories; we compose structural legacy statement wear.
+            </p>
+            <a href="about.html" class="cta-btn" style="margin-top: 15px;">Explore Our Legacy</a>
+        </div>
+    </section>
+
+    <section class="collections-section" id="collections">
+        <p class="section-label">The House Curations</p>
+        <h2 class="section-title">Featured Collections</h2>
+        
+        <div class="collections-grid">
+            
+            <a href="collection page.html?filter=necklaces" class="collection-card">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" alt="Imperial Chokers" class="collection-img">
+                <div class="collection-info">
+                    <h3 class="collection-name">Imperial Chokers</h3>
+                    <p class="collection-action">Discover Series &rarr;</p>
+                </div>
+            </a>
+
+            <a href="collection page.html?filter=bangles" class="collection-card">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Luxury Bangles & Kadas" class="collection-img">
+                <div class="collection-info">
+                    <h3 class="collection-name">Luxury Bangles</h3>
+                    <p class="collection-action">Discover Series &rarr;</p>
+                </div>
+            </a>
+
+            <a href="collection page.html?filter=rings" class="collection-card">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Minimal Solitaires" class="collection-img">
+                <div class="collection-info">
+                    <h3 class="collection-name">Eternity Bands</h3>
+                    <p class="collection-action">Discover Series &rarr;</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="footer-brand">
+                <span class="brand-logo">Platino India</span>
+                <p>An unparalleled standard of high-end luxury, shaping eternal statements through majestic craftsmanship and world-class structural jewelry artistry.</p>
+                
+                <div class="social-container">
+                    <a href="https://www.instagram.com/platinoindia/" class="social-icon" target="_blank" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 0.013-3.583 0.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/share/1899pY9NWe/" class="social-icon" target="_blank" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Navigations</h4>
+                <ul class="footer-links">
+                    <li><a href="collection page.html">All Fine Curations</a></li>
+                    <li><a href="about.html">Our House Legacy</a></li>
+                    <li><a href="collection page.html?filter=necklaces">AD Necklaces</a></li>
+                    <li><a href="collection page.html?filter=bangles">Luxury Bangles</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>House Assistance</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:platinoindia.official@gmail.com">Email Concierge</a></li>
+                    <li><a href="contact.html">Private Inquiries</a></li>
+                    <li><a href="#">Shipping Protocols</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Platino India Atelier. All Private Rights Reserved.</p>
+            <p>Designed for Ultimate Distinction.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
